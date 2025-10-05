@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q&A Game (Type Answer)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+    }
+    #game-container {
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+      border: 2px solid #333;
+      border-radius: 10px;
+    }
+    input, button {
+      margin: 10px;
+      padding: 10px;
+      font-size: 16px;
+    }
+    .correct { color: green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <h2>Question & Answer Game</h2>
+    <p id="question">Press "Start Game" to begin!</p>
+    <input type="text" id="answerInput" placeholder="Type your answer" style="display:none;">
+    <button id="submitBtn" onclick="checkAnswer()" style="display:none;">Submit</button>
+    <p id="feedback"></p>
+    <button id="startBtn" onclick="startGame()">Start Game</button>
+  </div>
+
+  <script>
+    const quizData = [
+      { question: "On a playlist you've been before. A title of Numeracy and nonsense. What song stands out?", answer: "Hotel California" },
+      { question: "What year is mentioned in the lyrics? (Yes the pun is intended. feel free to laugh) ((also listen to the song. it's great)", answer: "1969" },
+      { question: "Final question. This will give your next clue if scored correctly. WHAT does DN stand for? (think REAL hard on this)?", answer: "deez nuts" }
+    ];
+
+    let currentQuestion = 0;
+
+    function startGame() {
+      currentQuestion = 0;
+      document.getElementById("answerInput").style.display = "inline-block";
+      document.getElementById("submitBtn").style.display = "inline-block";
+      document.getElementById("startBtn").style.display = "none";
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const questionData = quizData[currentQuestion];
+      document.getElementById("question").textContent = questionData.question;
+      document.getElementById("answerInput").value = "";
+      document.getElementById("feedback").textContent = "";
+    }
+
+    function checkAnswer() {
+      const userAnswer = document.getElementById("answerInput").value.trim();
+      const correctAnswer = quizData[currentQuestion].answer;
+      const feedback = document.getElementById("feedback");
+
+      if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+        feedback.textContent = "Correct!";
+        feedback.className = "correct";
+        currentQuestion++;
+        if (currentQuestion < quizData.length) {
+          setTimeout(showQuestion, 1000);
+        } else {
+          setTimeout(showClue, 1000);
+        }
+      } else {
+        feedback.textContent = "Wrong! Restarting...";
+        feedback.className = "wrong";
+        setTimeout(startGame, 1500); // restart immediately on any wrong answer
+      }
+    }
+
+    function showClue() {
+      document.getElementById("question").textContent =
+        `🎉 All correct! Here's your next clue: (insert a logical clue here)`;
+      document.getElementById("answerInput").style.display = "none";
+      document.getElementById("submitBtn").style.display = "none";
+      document.getElementById("startBtn").style.display = "inline-block";
+      document.getElementById("feedback").textContent = "";
+    }
+  </script>
+</body>
+</html>
